@@ -9,8 +9,10 @@ read what the Night Clerk had to guess and wrote the note once
 more; the better of the two counted, 67 instead of 66.
 
 ENTRY below is the issued entry text, verbatim.
+Round two scored 67; this file writes that version.
 """
 import os
+import sys
 
 ENTRY = """A job I began for One-Page Notes, and left half done: Turn tonight's economics notes into a one-page summary for tomorrow's quiz. Done well when the three market structures fit on one page and nothing untested takes space.
 
@@ -23,10 +25,11 @@ Handover number 454, code 012DB4"""
 
 
 def main() -> None:
+    # Write the issued entry exactly as scored.
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
-    print(f"entry.txt: {len(ENTRY)} characters")
+    print(f"entry.txt: {len(ENTRY)} characters", file=sys.stdout)
 
 
 if __name__ == "__main__":
